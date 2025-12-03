@@ -3,200 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Chat</title>
-
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Birthday Wish</title>
 
 <style>
-:root {
-  --bg:#111b21;
-  --hdr:#202c33;
-  --chat:#0b141a;
-  --sent:#005c4b;
-  --rcv:#202c33;
-  --txt:#e9edef;
-  --sub:#8696a0;
-  --acc:#00a884;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;user-select:none;touch-action:pan-y;}
-html,body{height:100vh;width:100%;overflow:hidden;position:fixed;background:var(--bg);display:flex;flex-direction:column;}
-
-.phone-container {
-  width:100%;
+body{
   height:100vh;
-  max-width:450px;
-  margin:auto;
-  background:var(--chat);
+  width:100%;
+  background:#050510;
+  color:#e5e7eb;
   display:flex;
-  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:rgba(15,23,42,0.9);
+  border:1px solid rgba(148,163,184,0.3);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 0 50px rgba(168,85,247,0.4);
+  text-align:center;
   position:relative;
 }
 
-header {
-  background:var(--hdr);
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  color:var(--txt);
+.title{
+  font-size:22px;
+  font-weight:700;
+  background:linear-gradient(90deg, #c084fc, #f472b6, #818cf8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:4px;
 }
 
-.avatar {
-  width:40px;height:40px;border-radius:50%;
-  background:var(--acc);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:600;color:#fff;margin-right:12px;
+.subtitle{
+  font-size:13px;
+  color:#94a3b8;
+  margin-bottom:20px;
 }
 
-.user-info h4 { font-size:16px; font-weight:500; }
-#status-text { font-size:12px; color:var(--sub); }
-
-.chat-area {
-  flex:1;
-  padding:18px 14px;
-  overflow-y:auto;
+.input-row{
   display:flex;
   flex-direction:column;
-  gap:9px;
-  scrollbar-width:none;
-}
-.chat-area::-webkit-scrollbar { display:none; }
-
-.message {
-  padding:8px 12px;
-  border-radius:9px;
-  font-size:14px;
-  line-height:1.4;
-  color:var(--txt);
-  animation:fadeIn .26s ease;
-  box-shadow:0 1px .5px rgba(0,0,0,0.15);
-  max-width:72%;
+  gap:10px;
 }
 
-.sent { background:var(--sent); align-self:flex-end; border-top-right-radius:2px; }
-.received { background:var(--rcv); align-self:flex-start; border-top-left-radius:2px; }
-.timestamp { display:block; text-align:right; font-size:10px; color:rgba(255,255,255,0.5); margin-top:3px; }
-
-.input-area {
-  background:var(--hdr);
-  padding:10px;
-  display:flex;
-  align-items:center;
-  border-top:1px solid rgba(255,255,255,0.08);
-}
-
-.goto-btn {
-  width:100%;
-  padding:12px;
-  background:var(--acc);
-  color:#fff;
-  font-size:14px;
-  font-weight:600;
-  border:none;
-  cursor:pointer;
+#nameInput{
+  padding:12px 14px;
+  border-radius:999px;
+  border:1px solid #334155;
+  background:#020617;
+  color:#e5e7eb;
+  outline:none;
+  font-size:15px;
   text-align:center;
-  margin-top:12px;
 }
-.goto-btn:active{transform:scale(0.95);}
 
+#nameInput:focus{
+  border-color:#8b5cf6;
+  box-shadow:0 0 0 2px rgba(139,92,246,0.4);
+}
 
-input { flex:1; padding:11px 14px; border-radius:20px; border:none; outline:none; background:#2a3942; color:var(--txt); font-size:15px; }
-.send-btn-icon { width:40px;height:40px;border-radius:50%;border:none;background:var(--acc);color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center; }
-.send-btn-icon:active { transform:scale(.88); }
+#checkBtn{
+  padding:11px;
+  border-radius:999px;
+  border:none;
+  background:#8b5cf6;
+  color:#020617;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+}
 
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+#checkBtn:active{transform:scale(0.96);}
+
+/* Typing Text Box */
+#messageBox{
+  margin-top:22px;
+  font-size:15px;
+  min-height:120px;
+  padding:14px;
+  border-radius:16px;
+  background:rgba(30,41,59,0.6);
+  border:1px solid rgba(148,163,184,0.2);
+  text-align:left;
+  line-height:1.6;
+  opacity:0;
+  transition:0.3s;
+  white-space:pre-wrap;
+}
+
+#messageBox.show{
+  opacity:1;
+  transform:translateY(0);
+  opacity:1;
+}
+
+#cakeBtn{
+  margin-top:16px;
+  padding:12px;
+  border-radius:999px;
+  border:none;
+  background:#f472b6;
+  color:#111827;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  width:100%;
+  display:none;
+}
+
+#cakeBtn:active{transform:scale(0.97);}
 </style>
 </head>
 <body>
 
-<div class="phone-container">
-  <header>
-    <div class="avatar">M</div>
-    <div class="user-info">
-      <h4>loosu meow</h4>
-      <p id="status-text">online</p>
-    </div>
-  </header>
+<div class="card">
+  <div class="title">For My Moon Girl 🌙</div>
+  <div class="subtitle">A wish I kept quiet… until now.</div>
 
-  <div class="chat-area" id="chatArea">
-    <div class="message received">🌙 Type your name…</div>
+  <div class="input-row">
+    <input id="nameInput" type="text" placeholder="Type her name…" autocomplete="off">
+    <button id="checkBtn">OK</button>
   </div>
 
-  <div class="input-area">
-    <input id="msgInput" type="text" placeholder="Message..." autocomplete="off">
-    <button id="sendBtn" class="send-btn-icon">➤</button>
-  </div>
+  <div id="messageBox"></div>
+  <button id="cakeBtn">Go to cake.html 🎂 ➜</button>
 </div>
 
-<!-- hidden music tag -->
+<!-- MUSIC -->
 <audio id="bg-music" loop preload="auto" style="display:none">
   <source src="songs/perfect.mp3" type="audio/mpeg">
 </audio>
 
-<script src="audio.js"></script>
-
 <script>
-const redirectPath = "cake.html";
+const herName = "ambrin";
+const input = document.getElementById("nameInput");
+const okBtn = document.getElementById("checkBtn");
+const msgBox = document.getElementById("messageBox");
+const cakeBtn = document.getElementById("cakeBtn");
 const music = document.getElementById("bg-music");
-const chatArea = document.getElementById("chatArea");
-const input = document.getElementById("msgInput");
-const sendBtn = document.getElementById("sendBtn");
 
-function getTime(){
-  return (new Date()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-}
-
-function addMsg(t,type){
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.innerHTML = t + `<span class="timestamp">${getTime()}</span>`;
-  chatArea.appendChild(div);
-  chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-function spawnBtn(){
-  const btn = document.createElement("button");
-  btn.className = "send-btn-icon"; 
-  btn.style.marginTop = "12px";
-  btn.textContent = "🎂";
-  btn.onclick = () => window.location.href = redirectPath;
-  chatArea.appendChild(btn);
-}
-
-// main send action
-sendBtn.onclick = () => {
-  const t = input.value.trim();
-  if(!t) return;
-
-  addMsg(t,"sent");
-
-  setTimeout(()=>{
-    addMsg(`
-You made silence beautiful too.  
-Still… happiest birthday, moon girl 🌙✨  
-May your world glow gently.  
-Bye, take care ❤️  
-Assalamualaikum 🌙✨
-    `,"received");
-  },700);
-
-  setTimeout(()=>{
-    spawnBtn();
-  },1400);
-
-  input.value="";
-
-  if(music){
-    music.muted=false;
-    music.volume=0.6;
-    music.play().catch(()=>{});
+function typeWriter(text, i = 0) {
+  if (i === 0) msgBox.textContent = ""; // clear before typing
+  if (i < text.length) {
+    msgBox.textContent += text.charAt(i);
+    setTimeout(() => typeWriter(text, i + 1), 40);
+  } else {
+    cakeBtn.style.display = "block"; // show button after typing complete
   }
-};
+}
 
-input.addEventListener("keypress",e=>{
-  if(e.key==="Enter") sendBtn.click();
+function triggerWish() {
+  const wishText =
+`Happy Birthday, moon girl 🌙✨
+You lit up silent nights with your existence.
+
+I never thanked you back then,
+so I’m doing it now, in my own soft volume.
+
+To steady laughs nobody noticed,
+to quiet bonds nobody measured,
+to moonlight we share without speaking.
+
+You’re not the loud star.
+You’re the calm moon everyone looks at
+when life gets a little too noisy.
+
+Stay exactly you — real and lovely.
+That energy alone is enough.
+
+Bye, take care ❤️  
+Assalamualaikum 🌙✨`;
+
+  msgBox.classList.add("show");
+  typeWriter(wishText);
+  if (music) {
+     music.muted = false;
+     music.volume = 0.7;
+     music.play().catch(()=>{});
+  }
+}
+
+okBtn.addEventListener("click", () => {
+  const typed = input.value.trim().toLowerCase();
+  if (!typed) return;
+
+  if (typed.includes(herName)) {
+    triggerWish();
+  } else {
+    msgBox.classList.add("show");
+    msgBox.textContent = "Try again buddy… her name feels like the moon 😉";
+    cakeBtn.style.display = "none";
+  }
+
+  input.value = "";
+});
+
+cakeBtn.addEventListener("click", () => {
+  window.location.href = "cake.html";
+});
+
+input.addEventListener("keypress", e => {
+  if (e.key === "Enter") okBtn.click();
 });
 </script>
 
